@@ -9,7 +9,9 @@ class ApplicationException implements Exception {
 
   @override
   String toString() {
-    return 'Erro ao realizar processamento [Código $code]: $message';
+    return code < 0
+        ? 'Erro ao realizar processamento [Código $code]: $message'
+        : 'Erro ao realizar processamento [Código $code]: $message'; //'$message';
   }
 }
 
@@ -48,11 +50,6 @@ class StatusCodeException extends ApplicationException implements Exception {
 
   @override
   String? get message => errorType.message;
-
-  // @override
-  // String toString() {
-  //   return 'Erro ao realizar processamento [Código $code]: ${errorType.message}';
-  // }
 }
 
 enum ApiCodeError {
@@ -71,7 +68,7 @@ enum ApiCodeError {
   ),
   unreach(
     code: -1002,
-    message: "Parece que nossos servidores estão fora de serviço. Tente novamente mais tarde",
+    message: "Parece que nossos servidores estão fora de serviço. Tente novamente mais tarde.",
   );
 
   const ApiCodeError({required this.code, this.message});
@@ -97,9 +94,4 @@ class ApiCodeException extends ApplicationException implements Exception {
 
   @override
   String? get message => apiMessage ?? errorType.message;
-
-  // @override
-  // String toString() {
-  //   return 'Erro ao realizar processamento. [Código ${errorType.code}]: $userMessage';
-  // }
 }

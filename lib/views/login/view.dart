@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:gestao/screens/index/view.dart';
-import 'package:gestao/screens/login/components.dart';
-import 'package:gestao/screens/login/model.dart';
+import 'package:gestao/views/index/view.dart';
+import 'package:gestao/views/login/components.dart';
+import 'package:gestao/views/login/model.dart';
 import 'package:gestao/services/exceptions.dart';
+import 'package:gestao/services/http_package.dart';
 import 'package:motion_toast/motion_toast.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -33,17 +34,8 @@ class _LoginScreenState extends State<LoginScreen> {
         context,
         MaterialPageRoute(builder: (context) => const IndexScreen()),
       );
-    } on StatusCodeException catch (e) {
-      MotionToast.error(
-        title: Text('Erro'),
-        description: Text(e.toString()),
-      ).show(context);
-    } on ApiCodeException catch (e) {
-      MotionToast.error(
-        title: Text('Erro de aplicação'),
-        description: Text(e.toString()),
-        height: 120,
-      ).show(context);
+    } on ApplicationException catch (e) {
+      Toastie(context: context, exception: e);
     }
   }
 

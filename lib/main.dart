@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:gestao/screens/auth/authenticator.dart';
-import 'package:gestao/screens/index/view.dart';
+import 'package:gestao/config/app_colors.dart';
+import 'package:gestao/views/auth/authenticator.dart';
+import 'package:gestao/views/index/view.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 void main() {
-  runApp(const MainApp());
+  initializeDateFormatting('pt_BR', null).then((_) {
+    runApp(const MainApp());
+  });
 }
 
 class MainApp extends StatefulWidget {
@@ -19,6 +23,9 @@ class _MainAppState extends State<MainApp> {
     return MaterialApp(
       themeMode: ThemeMode.system,
       theme: ThemeData(
+        useMaterial3: true,
+        scaffoldBackgroundColor: AppColors.background,
+        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.navy),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.blueGrey.shade400,
