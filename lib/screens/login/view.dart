@@ -3,7 +3,6 @@ import 'package:gestao/screens/index/view.dart';
 import 'package:gestao/screens/login/components.dart';
 import 'package:gestao/screens/login/model.dart';
 import 'package:gestao/services/exceptions.dart';
-import 'package:gestao/services/http_package.dart';
 import 'package:motion_toast/motion_toast.dart';
 
 class LoginScreen extends StatefulWidget {

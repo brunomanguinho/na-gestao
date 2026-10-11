@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gestao/ui/components.dart';
 
 class LogoImageLarge extends StatelessWidget {
-  const LogoImageLarge({super.key, this.width = 400, this.height = 400});
+  const LogoImageLarge({super.key, this.width = 200, this.height = 200});
 
   final double width;
   final double height;
