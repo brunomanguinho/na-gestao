@@ -27,9 +27,7 @@ class _MainAppState extends State<MainApp> {
         scaffoldBackgroundColor: AppColors.background,
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.navy),
         elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.blueGrey.shade400,
-          ),
+          style: ElevatedButton.styleFrom(backgroundColor: AppColors.navy),
         ),
         inputDecorationTheme: InputDecorationThemeData(
           enabledBorder: OutlineInputBorder(
@@ -44,6 +42,20 @@ class _MainAppState extends State<MainApp> {
           focusedBorder: OutlineInputBorder(
             borderSide: BorderSide(color: Colors.blueGrey, width: 2.0),
             borderRadius: BorderRadius.all(Radius.circular(30)),
+          ),
+        ),
+        iconButtonTheme: IconButtonThemeData(
+          style: ButtonStyle(
+            backgroundColor: WidgetStateProperty.resolveWith((states) {
+              if (states.contains(WidgetState.disabled)) {
+                return Colors.grey.shade300;
+              }
+
+              return AppColors.navy;
+            }),
+            foregroundColor: WidgetStateProperty.resolveWith((states) {
+              return Colors.white;
+            }),
           ),
         ),
       ),
