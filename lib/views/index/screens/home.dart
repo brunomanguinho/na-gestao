@@ -89,10 +89,47 @@ class _HomeScreen extends State<HomeScreen> {
                     Text("Ver todas ->"),
                   ],
                 ),
-                //GridView()
               ],
             ),
           ),
+
+          Padding(
+            padding: EdgeInsetsGeometry.all(20),
+            child: GridView.count(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisCount: 2,
+
+              children: [
+                UserOption(
+                  title: "Pagamentos",
+                  color: Colors.indigo,
+                  icon: Icons.payment,
+                  badge: 12,
+                ),
+                UserOption(
+                  title: "Reembolsos",
+                  icon: Icons.monetization_on,
+                  badge: 2,
+                  color: Colors.amber,
+                ),
+                UserOption(
+                  title: "Aprovação de horas",
+                  icon: Icons.alarm,
+                  badge: 32,
+                  color: Colors.redAccent,
+                ),
+                UserOption(
+                  title: "Medições de P.J.",
+                  icon: Icons.account_balance,
+                  badge: 5,
+                  color: Colors.deepPurple,
+                ),
+              ],
+            ),
+          ),
+
+          UserOption(title: "Pagamentos", color: Colors.deepPurple),
         ],
       ),
     );
