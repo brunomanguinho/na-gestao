@@ -1,6 +1,3 @@
-import 'dart:io';
-
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:gestao/config/app_colors.dart';
 import 'package:gestao/config/app_config.dart';
