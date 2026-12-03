@@ -97,37 +97,41 @@ class _HomeScreen extends State<HomeScreen> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: 2,
-
+              mainAxisExtent: 180,
+              crossAxisSpacing: 8,
+              mainAxisSpacing: 8,
               children: [
                 UserOption(
                   title: "Pagamentos",
+                  subtitle: "Aguardando aprovação",
                   color: Colors.indigo,
                   icon: Icons.payment,
                   badge: 12,
                 ),
                 UserOption(
                   title: "Reembolsos",
+                  subtitle: "Aguardando aprovação",
                   icon: Icons.monetization_on,
                   badge: 2,
                   color: Colors.amber,
                 ),
                 UserOption(
                   title: "Aprovação de horas",
+                  subtitle: "Aguardando aprovação",
                   icon: Icons.alarm,
                   badge: 32,
                   color: Colors.redAccent,
                 ),
                 UserOption(
                   title: "Medições de P.J.",
-                  icon: Icons.account_balance,
-                  badge: 5,
+                  subtitle: "Sem ações a realizar",
+                  icon: Icons.document_scanner,
+                  badge: 0,
                   color: Colors.deepPurple,
                 ),
               ],
             ),
           ),
-
-          UserOption(title: "Pagamentos", color: Colors.deepPurple),
         ],
       ),
     );

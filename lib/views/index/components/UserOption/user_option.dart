@@ -51,23 +51,31 @@ class UserOption extends StatelessWidget {
         )
       : SizedBox.shrink();
 
+  List<Widget> get _cardInfo => [
+    Text(title),
+    if (subtitle != null) ...[
+      SizedBox(height: 8),
+      Text(subtitle!, style: TextStyle(fontSize: 12)),
+    ],
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
         padding: EdgeInsetsGeometry.all(15),
         child: Column(
-          //mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [_icon, _badge],
             ),
-            SizedBox(height: 30),
-            Text(title),
-            SizedBox(height: 8),
-            Text("Aguardando aprovação", style: TextStyle(fontSize: 12)),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _cardInfo,
+            ),
           ],
         ),
       ),
