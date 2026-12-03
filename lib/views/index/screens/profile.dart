@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:gestao/config/app_config.dart';
 import 'package:gestao/data/sys_current.dart';
-import 'package:gestao/views/index/components.dart';
+import 'package:gestao/views/index/components/ScreenHeader/screen_header.dart';
+import 'package:gestao/views/index/components/UserCard/user_card.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

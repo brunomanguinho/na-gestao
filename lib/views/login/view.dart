@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:gestao/ui/components.dart';
+import 'package:gestao/ui/Components/Toastie/toastie.dart';
 import 'package:gestao/views/index/view.dart';
-import 'package:gestao/views/login/components.dart';
+import 'package:gestao/views/login/Components/LoginButton/login_button.dart';
+import 'package:gestao/views/login/Components/LogoImageLarge/logo_image_large.dart';
+import 'package:gestao/views/login/Components/PasswordTextField/password_textfield.dart';
+import 'package:gestao/views/login/Components/UserNameTextField/username_textfield.dart';
 import 'package:gestao/views/login/model.dart';
 import 'package:gestao/services/exceptions.dart';
 

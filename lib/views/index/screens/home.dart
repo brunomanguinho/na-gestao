@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gestao/config/app_colors.dart';
 import 'package:gestao/config/app_config.dart';
-import 'package:gestao/ui/components.dart';
-import 'package:gestao/views/index/components.dart';
+import 'package:gestao/ui/Components/FloatContainer/float_container.dart';
+import 'package:gestao/views/index/components/ScreenHeader/screen_header.dart';
+import 'package:gestao/views/index/components/UserOption/user_option.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onNavigate});

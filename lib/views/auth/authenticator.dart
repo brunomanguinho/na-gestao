@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gestao/data/sys_current.dart';
+import 'package:gestao/ui/Components/CustomCircularProgressIndicator/progress_indicator.dart';
 import 'package:gestao/views/index/view.dart';
 import 'package:gestao/views/login/model.dart';
 import 'package:gestao/views/login/view.dart';
-import 'package:gestao/ui/components.dart';
 
 class Authenticator extends StatefulWidget {
   const new({super.key});
