@@ -36,9 +36,11 @@ class AuthService {
   Future<void> writeUserData(Usuario usuario) async {
     await Storage.writeData('token', usuario.Token);
     await Storage.writeData('username', usuario.Nome);
+    await Storage.writeData('userId', usuario.ID.toString());
 
     SysCurrent.token = usuario.Token;
     SysCurrent.username = usuario.Nome;
+    SysCurrent.userId = usuario.ID;
   }
 
   Future<void> restoreSession() async {
