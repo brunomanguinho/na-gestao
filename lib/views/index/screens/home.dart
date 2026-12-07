@@ -4,6 +4,7 @@ import 'package:gestao/config/app_config.dart';
 import 'package:gestao/ui/Components/FloatContainer/float_container.dart';
 import 'package:gestao/views/index/components/ScreenHeader/screen_header.dart';
 import 'package:gestao/views/index/components/UserOption/user_option.dart';
+import 'package:gestao/views/index/models/model.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.onNavigate});
@@ -56,13 +57,23 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreen extends State<HomeScreen> {
+  late Future<List<Home>> _futurePendencias;
+
+  @override
+  void initState() {
+    super.initState();
+    _futurePendencias = ViewHome().getPendencias();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: [
           ScreenHeader(title: AppConfig.appName),
+
           FloatContainer(onTap: () {}, children: widget.FloatContainerInfo()),
+
           Padding(
             padding: EdgeInsets.only(left: 18, right: 30),
             child: Column(
@@ -92,44 +103,51 @@ class _HomeScreen extends State<HomeScreen> {
           ),
 
           Padding(
-            padding: EdgeInsetsGeometry.all(20),
-            child: GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              mainAxisExtent: 180,
-              crossAxisSpacing: 8,
-              mainAxisSpacing: 8,
-              children: [
-                UserOption(
-                  title: "Pagamentos",
-                  subtitle: "Aguardando aprovação",
-                  color: Colors.indigo,
-                  icon: Icons.payment,
-                  badge: 12,
-                ),
-                UserOption(
-                  title: "Reembolsos",
-                  subtitle: "Aguardando aprovação",
-                  icon: Icons.monetization_on,
-                  badge: 2,
-                  color: Colors.amber,
-                ),
-                UserOption(
-                  title: "Aprovação de horas",
-                  subtitle: "Aguardando aprovação",
-                  icon: Icons.alarm,
-                  badge: 32,
-                  color: Colors.redAccent,
-                ),
-                UserOption(
-                  title: "Medições de P.J.",
-                  subtitle: "Sem ações a realizar",
-                  icon: Icons.document_scanner,
-                  badge: 0,
-                  color: Colors.deepPurple,
-                ),
-              ],
+            padding: EdgeInsets.all(20),
+            child: FutureBuilder<List<Home>>(
+              future: _futurePendencias,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (snapshot.hasError) {
+                  return const Center(
+                    child: Text("Erro ao carregar pendências"),
+                  );
+                }
+
+                final List<Home> pendencias = snapshot.data ?? [];
+
+                if (pendencias.isEmpty) {
+                  return const Center(
+                    child: Text("Nenhuma pendência encontrada"),
+                  );
+                }
+
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: pendencias.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    mainAxisExtent: 180,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 8,
+                  ),
+                  itemBuilder: (context, index) {
+                    final Home item = pendencias[index];
+
+                    return UserOption(
+                      title: item.Descricao,
+                      subtitle: item.subtitle,
+                      icon: item.icon,
+                      badge: item.Quantidade,
+                      color: item.color,
+                    );
+                  },
+                );
+              },
             ),
           ),
         ],

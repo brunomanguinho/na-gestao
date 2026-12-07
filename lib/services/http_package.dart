@@ -12,6 +12,25 @@ class ErrorPackage {
 }
 
 class HttpPackage<T> {
+  factory HttpPackage.fromList(
+    Map<String, dynamic> package,
+    T Function(Map<String, dynamic>) fromMap,
+  ) {
+    final bool success = package['success'] as bool;
+    final List<dynamic> data = package['data'] as List<dynamic>;
+    final Map<String, dynamic> error = package['error'] as Map<String, dynamic>;
+
+    final ErrorPackage? errorPackage = error.isEmpty
+        ? null
+        : ErrorPackage.fromMap(error);
+
+    return HttpPackage._internal(
+      success: success,
+      data: data.map((item) => fromMap(item as Map<String, dynamic>)).toList(),
+      error: errorPackage,
+    );
+  }
+
   factory HttpPackage.fromMap(
     Map<String, dynamic> package,
     T Function(Map<String, dynamic>) fromMap,
